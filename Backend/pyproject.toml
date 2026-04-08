@@ -1,0 +1,26 @@
+[project]
+name = "b001"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "cryptography>=46.0.5",
+    "curl-cffi>=0.14.0",
+    "dotenv>=0.9.9",
+    "fastapi>=0.129.0",
+    "json-repair>=0.57.1",
+    "requests>=2.32.5",
+    "rnet>=2.4.2",
+    "selectolax>=0.4.6",
+    "sqlalchemy>=2.0.46",
+    "tmdbv3api>=1.9.0",
+    "uvicorn>=0.40.0",
+    "yt-dlp>=2026.2.4",
+]
+
+[dependency-groups]
+dev = [
+    "pydantic>=2.12.5",
+    "pydantic-settings>=2.12.0",
+]

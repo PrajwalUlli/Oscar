@@ -1,0 +1,241 @@
+.mobile-scrim {
+    display: none;
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 160px;
+    background: linear-gradient(to top, #000 35%, transparent 100%);
+    /*backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);*/
+    /*-webkit-mask-image: linear-gradient(to top, black 50%, transparent 100%);
+    mask-image: linear-gradient(to top, black 50%, transparent 100%);*/
+    pointer-events: none;
+    z-index: 29;
+}
+
+.search-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.icon-btn {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    outline: none;
+    background: rgba(10, 11, 12, 0.1);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    border: 2px solid #131414a0;
+    cursor: pointer;
+    transition:
+        border-color 0.25s ease,
+        transform 0.25s ease;
+}
+
+.icon-btn img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.9;
+}
+
+.icon-btn:hover {
+    border-color: #131414ff;
+    transform: translateY(-0.5px);
+}
+
+.icon-btn:focus {
+    border-color: #131414ff;
+}
+
+.icon-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.search-container {
+    position: relative;
+    width: 500px;
+    display: flex;
+    align-items: center;
+}
+
+.search-input {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 44px;
+    outline: none;
+    padding: 0 45px;
+    border-radius: 999px;
+    border: 2px solid #131414a0;
+    background: rgba(10, 11, 12, 0.1);
+    backdrop-filter: blur(3px);
+    -webkit-backdrop-filter: blur(3px);
+    color: #ffffffd0;
+    font-size: 13px;
+    font-weight: 500;
+    font-family: inherit;
+    transition: border-color 0.25s ease;
+}
+
+.search-input::placeholder {
+    color: #ffffff30;
+}
+
+.search-input:focus {
+    border-color: #131414ff;
+}
+
+.search-input:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+kbd {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    padding: 0.25rem;
+    font-size: 13px;
+    color: #f0f6fcaf;
+    background-color: #080808;
+    border: 1px solid #131414;
+    box-shadow: inset 0 -1px 0 #131414;
+    border-radius: 6px;
+    line-height: 13px;
+    opacity: 1;
+    transition: opacity 0.15s ease;
+    pointer-events: none;
+}
+
+.search-container:focus-within kbd {
+    opacity: 0;
+}
+
+.search-clear-btn {
+    display: none;
+}
+
+.search-icon-btn {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    width: 24px;
+    height: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+.search-icon-btn img {
+    width: 18px;
+    height: 18px;
+    opacity: 0.8;
+    transition: opacity 0.2s ease;
+}
+
+.search-icon-btn:hover img {
+    opacity: 1;
+}
+
+.search-icon-btn:focus {
+    outline: none;
+}
+
+.loader {
+    width: 18px;
+    height: 18px;
+    border: 2px solid #131414;
+    border-top-color: #2e86c1;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+@media (max-width: 500px) {
+    .mobile-scrim {
+        display: block;
+    }
+
+    .search-wrapper {
+        position: fixed;
+        bottom: 30px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 95%;
+        gap: 10px;
+        z-index: 30;
+    }
+
+    .search-wrapper--hidden,
+    .mobile-scrim--hidden {
+        display: none !important;
+    }
+
+    .icon-btn {
+        background: rgba(10, 11, 12, 1);
+    }
+
+    .icon-btn:hover {
+        transform: none;
+    }
+
+    .search-container {
+        flex: 1;
+        width: auto;
+    }
+
+    .search-input {
+        font-size: 13px;
+        font-weight: 300;
+        padding-left: 44px;
+        background: rgba(10, 11, 12, 1);
+    }
+
+    kbd {
+        display: none;
+    }
+
+    .search-clear-btn {
+        display: flex;
+        position: absolute;
+        left: 2px;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 3;
+        width: 44px;
+        height: 44px;
+        align-items: center;
+        justify-content: center;
+        background: transparent;
+        border: none;
+        padding: 0;
+        cursor: pointer;
+    }
+
+    .search-clear-btn img {
+        width: 14px;
+        height: 14px;
+        opacity: 0.4;
+        transition: opacity 0.2s ease;
+    }
+
+    .search-clear-btn:active img {
+        opacity: 0.8;
+    }
+}

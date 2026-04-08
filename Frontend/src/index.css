@@ -1,0 +1,178 @@
+@import url("https://fonts.googleapis.com/css2?family=Google+Sans+Flex:opsz,wght@6..144,1..1000&display=swap");
+
+:root {
+    font-family: "Google Sans Flex", system-ui, sans-serif;
+    background-color: #000;
+    font-synthesis: none;
+    color-scheme: dark only;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Disable selection on UI chrome but not on inputs */
+body,
+nav,
+button,
+label,
+span,
+div {
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+input,
+textarea {
+    user-select: text;
+}
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+svg {
+    shape-rendering: geometricPrecision;
+    text-rendering: optimizeLegibility;
+}
+
+img {
+    -webkit-touch-callout: none;
+    -webkit-user-drag: none;
+    user-select: none;
+}
+
+.mtv-card,
+.mtv-card * {
+    -webkit-touch-callout: none;
+}
+
+@media (max-width: 500px) {
+    body {
+        overscroll-behavior: none;
+        position: fixed;
+        width: 100%;
+        height: 100%;
+    }
+}
+
+/* Global back button — rendered at root level so position:fixed is never trapped */
+.global-back-btn {
+    display: none;
+}
+
+@media (max-width: 500px) {
+    .global-back-btn {
+        display: flex;
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        z-index: 200;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(28, 28, 28, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        transition:
+            transform 0.15s ease,
+            background 0.2s ease;
+    }
+
+    .global-back-btn:active {
+        transform: scale(0.92);
+    }
+
+    .global-back-btn img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* Global download button — mobile only, mirrors back button on the left */
+.global-download-btn {
+    display: none;
+}
+
+@media (max-width: 500px) {
+    .global-download-btn {
+        display: flex;
+        position: fixed;
+        bottom: 20px;
+        left: 20px;
+        z-index: 200;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        border: none;
+        background: rgba(28, 28, 28, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+        transition:
+            transform 0.15s ease,
+            background 0.2s ease;
+    }
+
+    .global-download-btn:active {
+        transform: scale(0.92);
+    }
+
+    .global-download-btn img {
+        width: 20px;
+        height: 20px;
+    }
+}
+
+/* Download progress ring (mobile float button) */
+.global-download-btn .download-progress-ring {
+    width: 24px;
+    height: 24px;
+}
+
+/* Shared ring styles (used in both contexts) */
+.download-progress-ring-bg {
+    fill: none;
+    stroke: #333;
+    stroke-width: 3;
+}
+
+.download-progress-ring-fill {
+    fill: none;
+    stroke: #2e86c1;
+    stroke-width: 3;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dasharray 0.4s ease;
+}
+
+.global-download-btn:disabled {
+    opacity: 1;
+    cursor: default;
+}

@@ -1,0 +1,897 @@
+@keyframes mtvviewIn {
+    from {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes mtvviewSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes heartPop {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.5);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+@keyframes episodeIn {
+    from {
+        opacity: 0;
+        transform: translateX(-8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+/* ── SHARED ─────────────────────────────────────────── */
+.mtvview {
+    width: 100%;
+    animation: mtvviewIn 0.3s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.mtvview-inner {
+    position: relative;
+    width: 100%;
+}
+
+.mtvview-meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+.mtvview-dot {
+    color: #666;
+    font-size: 14px;
+}
+
+.mtvview-title {
+    font-size: 28px;
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+}
+
+.mtvview-description {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.6;
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin: 0;
+    text-align: justify;
+    hyphens: auto;
+}
+.mtvview-description.expanded {
+    display: block;
+    overflow: visible;
+    -webkit-line-clamp: unset;
+}
+
+.mtvview-showmore {
+    background: none;
+    border: none;
+    color: #555;
+    font-size: 13px;
+    font-weight: 600;
+    font-family: inherit;
+    cursor: pointer;
+    padding: 0;
+    text-align: left;
+}
+.mtvview-showmore:hover {
+    color: #888;
+}
+
+.mtvview-info {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid #1a1a1a;
+}
+.mtvview-info-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid #1a1a1a;
+}
+.mtvview-info-label {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+}
+.mtvview-info-value {
+    font-size: 13px;
+    font-weight: 500;
+    color: #555;
+}
+
+/* Poster fav heart — mobile MtvView */
+.mtvview-poster-fav {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition:
+        transform 0.15s ease,
+        background 0.2s ease;
+    z-index: 10;
+}
+.mtvview-poster-fav:active {
+    transform: scale(0.9);
+}
+.mtvview-poster-fav img {
+    width: 16px;
+    height: 16px;
+    filter: brightness(0) invert(1);
+    opacity: 0.5;
+    transition:
+        opacity 0.2s ease,
+        filter 0.2s ease;
+}
+.mtvview-poster-fav.faved {
+    background: rgba(224, 62, 62, 0.2);
+}
+.mtvview-poster-fav.faved img {
+    opacity: 1;
+    filter: brightness(0) saturate(100%) invert(27%) sepia(90%) saturate(700%)
+        hue-rotate(330deg) brightness(100%);
+    animation: heartPop 0.3s cubic-bezier(0.2, 0, 0, 1);
+}
+.mtvview-seasons-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 0;
+    flex: 1;
+}
+
+.mtvview-season-swipe {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.mtvview-season-arrow {
+    background: none;
+    border: none;
+    color: #444;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 0 2px;
+    font-family: inherit;
+    transition: color 0.15s ease;
+}
+.mtvview-season-arrow:disabled {
+    opacity: 0.2;
+    pointer-events: none;
+}
+.mtvview-season-arrow:not(:disabled):hover {
+    color: #888;
+}
+
+.mtvview-season-current {
+    font-size: 14px;
+    font-weight: 600;
+    color: #fff;
+    min-width: 24px;
+    text-align: center;
+}
+.mtvview-season-adj {
+    font-size: 13px;
+    color: #333;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Season pill buttons */
+.mtvview-seasons--desktop {
+    display: none;
+}
+.mtvview-seasons--mobile {
+    display: flex;
+}
+.mtvview-seasons-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.mtvview-season-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1.5px solid #222;
+    background: transparent;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 700;
+    font-family: inherit;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease;
+}
+.mtvview-season-btn.active,
+.mtvview-season-btn:hover {
+    border-color: #fff;
+}
+
+/* Episodes wrap */
+.mtvview-episodes-wrap {
+    display: flex;
+    flex-direction: column;
+}
+
+.mtvview-selectall {
+    display: none;
+}
+
+@media (min-width: 501px) {
+    .mtvview-selectall {
+        display: block;
+        background: none;
+        border: none;
+        color: #444;
+        font-size: 11px;
+        font-weight: 600;
+        font-family: inherit;
+        cursor: pointer;
+        padding: 8px 0;
+        text-align: right;
+        align-self: flex-end;
+        transition: color 0.15s ease;
+    }
+    .mtvview-selectall:hover {
+        color: #888;
+    }
+}
+
+/* Mobile floating select-all button (portal, always in DOM) */
+.mobile-selectall-btn {
+    position: fixed;
+    bottom: 20px;
+    right: 80px;
+    z-index: 200;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(28, 28, 28, 0.92);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.5);
+    transition: transform 0.15s ease;
+}
+.mobile-selectall-btn:active {
+    transform: scale(0.92);
+}
+
+.mobile-selectall-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid #444;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+    pointer-events: none;
+    position: relative;
+}
+.mobile-selectall-btn.checked .mobile-selectall-check {
+    background: #fff;
+    border-color: #fff;
+}
+.mobile-selectall-check::after {
+    content: "";
+    display: none;
+    width: 5px;
+    height: 9px;
+    border: 2px solid #000;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg) translate(-1px, -1px);
+    position: absolute;
+}
+.mobile-selectall-btn.checked .mobile-selectall-check::after {
+    display: block;
+}
+
+@media (max-width: 500px) {
+    .mobile-selectall-btn {
+        display: flex;
+    }
+}
+
+.mtvview-episode-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 0;
+    border-bottom: 1px solid #1a1a1a;
+    cursor: pointer;
+    opacity: 0;
+    animation: episodeIn 0.3s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.mtvview-episode-row:nth-child(1) {
+    animation-delay: 0ms;
+}
+.mtvview-episode-row:nth-child(2) {
+    animation-delay: 30ms;
+}
+.mtvview-episode-row:nth-child(3) {
+    animation-delay: 60ms;
+}
+.mtvview-episode-row:nth-child(4) {
+    animation-delay: 90ms;
+}
+.mtvview-episode-row:nth-child(5) {
+    animation-delay: 120ms;
+}
+.mtvview-episode-row:nth-child(6) {
+    animation-delay: 150ms;
+}
+.mtvview-episode-row:nth-child(7) {
+    animation-delay: 180ms;
+}
+.mtvview-episode-row:nth-child(8) {
+    animation-delay: 210ms;
+}
+.mtvview-episode-row:nth-child(9) {
+    animation-delay: 240ms;
+}
+.mtvview-episode-row:nth-child(10) {
+    animation-delay: 270ms;
+}
+.mtvview-episode-row:nth-child(11) {
+    animation-delay: 300ms;
+}
+.mtvview-episode-row:nth-child(12) {
+    animation-delay: 330ms;
+}
+.mtvview-episode-row:nth-child(13) {
+    animation-delay: 360ms;
+}
+.mtvview-episode-row:nth-child(14) {
+    animation-delay: 390ms;
+}
+.mtvview-episode-row:nth-child(15) {
+    animation-delay: 420ms;
+}
+.mtvview-episode-row:nth-child(16) {
+    animation-delay: 450ms;
+}
+.mtvview-episode-row:nth-child(17) {
+    animation-delay: 480ms;
+}
+.mtvview-episode-row:nth-child(18) {
+    animation-delay: 510ms;
+}
+.mtvview-episode-row:nth-child(19) {
+    animation-delay: 540ms;
+}
+.mtvview-episode-row:nth-child(20) {
+    animation-delay: 570ms;
+}
+.mtvview-episode-row:nth-child(n + 21) {
+    animation-delay: 600ms;
+}
+
+.mtvview-episode-no {
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+    width: 24px;
+    flex-shrink: 0;
+}
+.mtvview-episode-title {
+    font-size: 14px;
+    font-weight: 500;
+    color: #ccc;
+    flex: 1;
+}
+
+.mtvview-episode-check {
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: 1.5px solid #2a2a2a;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition:
+        border-color 0.2s ease,
+        background 0.2s ease;
+}
+.mtvview-episode-row.checked .mtvview-episode-check {
+    background: #fff;
+    border-color: #fff;
+}
+.mtvview-episode-check::after {
+    content: "";
+    display: none;
+    width: 5px;
+    height: 9px;
+    border: 2px solid #000;
+    border-top: none;
+    border-left: none;
+    transform: rotate(45deg) translate(-1px, -1px);
+}
+.mtvview-episode-row.checked .mtvview-episode-check::after {
+    display: block;
+}
+
+/* Loading */
+.mtvview-loading {
+    height: 60vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.mtvview-spinner {
+    width: 28px;
+    height: 28px;
+    border: 2.5px solid #1e1e1e;
+    border-top: 2.5px solid #2e86c1;
+    border-radius: 50%;
+    animation: spin 0.6s linear infinite;
+}
+
+/* ── MOBILE ─────────────────────────────────────────── */
+.mtvview-desktop {
+    display: none;
+}
+.mtvview-mobile {
+    display: block;
+}
+
+.mtvview-poster-wrap {
+    position: relative;
+    width: calc(100% - 32px);
+    margin: 0 16px;
+    aspect-ratio: 16 / 9;
+    overflow: hidden;
+    background: #111;
+    border-radius: 12px;
+    animation: mtvviewIn 0.4s cubic-bezier(0.2, 0, 0, 1) forwards;
+}
+
+.mtvview-poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.mtvview-poster-wrap::after {
+    content: "";
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60%;
+    background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.95));
+    pointer-events: none;
+}
+
+.mtvview-poster-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 0 18px 18px 18px;
+    z-index: 5;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.mtvview-tag.quality {
+    color: #ffe500;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+.mtvview-tag.type {
+    color: #aaa;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.mtvview-body {
+    padding: 16px 18px 120px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    animation: mtvviewSlideIn 0.4s 0.1s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.mtvview-description-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+/* ── DESKTOP ─────────────────────────────────────────── */
+@media (min-width: 501px) {
+    .mtvview-desktop {
+        display: flex;
+        flex-direction: row;
+        gap: 32px;
+        flex: 1;
+        min-height: 0;
+    }
+    .mtvview-mobile {
+        display: none;
+    }
+    .mtvview-seasons--desktop {
+        display: flex;
+    }
+    .mtvview-seasons--mobile {
+        display: none;
+    }
+
+    .mtvview {
+        padding: 24px 0 24px 0;
+        display: flex;
+        justify-content: center;
+        height: 100%;
+    }
+
+    .mtvview-inner {
+        width: 860px;
+        max-width: 100%;
+        display: flex;
+        flex-direction: column;
+        height: calc(100% - 48px);
+    }
+
+    /* ── Left column: poster with overlay + info rows below ── */
+    .mtvview-desktop-left {
+        width: 260px;
+        flex-shrink: 0;
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        overflow: hidden;
+    }
+
+    .mtvview-desktop-poster {
+        width: 100%;
+        aspect-ratio: 2/3;
+        border-radius: 10px 10px 0 0;
+        overflow: hidden;
+        background: #111;
+        flex-shrink: 0;
+        position: relative;
+        animation: mtvviewIn 0.4s cubic-bezier(0.2, 0, 0, 1) both;
+    }
+    .mtvview-desktop-poster img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+    }
+
+    .mtvview-desktop-poster-overlay {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        padding: 40px 14px 14px;
+        background: linear-gradient(
+            to bottom,
+            transparent,
+            rgba(0, 0, 0, 0.93) 55%
+        );
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+    }
+    .mtvview-desktop-poster-overlay .mtvview-meta {
+        gap: 4px;
+    }
+    .mtvview-desktop-poster-overlay .mtvview-title {
+        font-size: 19px;
+        color: #fff;
+        line-height: 1.2;
+    }
+    .mtvview-desktop-poster-overlay .mtvview-description {
+        font-size: 11px;
+        color: rgba(255, 255, 255, 0.5);
+        line-height: 1.5;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        display: -webkit-box;
+        overflow: hidden;
+        text-align: left;
+    }
+    .mtvview-desktop-poster-overlay .mtvview-description.expanded {
+        display: block;
+        overflow: visible;
+    }
+    .mtvview-desktop-poster-overlay .mtvview-showmore {
+        color: rgba(255, 255, 255, 0.35);
+        font-size: 11px;
+    }
+
+    .mtvview-desktop-poster--movie {
+        width: 200px;
+        flex-shrink: 0;
+        aspect-ratio: 2/3;
+        border-radius: 10px;
+        overflow: hidden;
+        background: #111;
+        animation: mtvviewIn 0.4s cubic-bezier(0.2, 0, 0, 1) both;
+        align-self: center;
+    }
+    .mtvview-desktop-poster--movie img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .mtvview-desktop-details {
+        flex-shrink: 0;
+        background: #0a0a0a;
+        border-radius: 10px;
+        border: 1px solid #181818;
+        padding: 12px 14px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 4px;
+        animation: mtvviewSlideIn 0.4s 0.05s cubic-bezier(0.2, 0, 0, 1) both;
+    }
+
+    /* TV left column: poster connects to details panel — only bottom rounded */
+    .mtvview-desktop-left .mtvview-desktop-details {
+        border-radius: 0 0 10px 10px;
+        border-top: none;
+        padding: 4px 14px 4px;
+        gap: 0;
+    }
+
+    .mtvview-tag.type-badge {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: #1e1e1e;
+        font-size: 11px;
+        font-weight: 700;
+        color: #ccc;
+        text-transform: uppercase;
+        letter-spacing: 0.04em;
+    }
+    .mtvview-desktop-details .mtvview-tag.quality,
+    .mtvview-desktop-poster-overlay .mtvview-tag.quality {
+        display: inline-block;
+        padding: 4px 10px;
+        border-radius: 6px;
+        background: #ffe500;
+        color: #000;
+        font-size: 11px;
+        font-weight: 700;
+        text-transform: uppercase;
+    }
+
+    .mtvview-desktop-details .mtvview-info {
+        margin-top: 0;
+        border-top: none;
+    }
+    .mtvview-desktop-details .mtvview-info-row {
+        padding: 10px 0;
+        border-bottom: 1px solid #141414;
+    }
+    .mtvview-desktop-details .mtvview-info-row:last-child {
+        border-bottom: none;
+    }
+    .mtvview-desktop-details .mtvview-info-label {
+        font-size: 12px;
+    }
+    .mtvview-desktop-details .mtvview-info-value {
+        font-size: 11px;
+    }
+
+    .mtvview-desktop-details .mtvview-title {
+        font-size: 22px;
+        line-height: 1.15;
+    }
+    .mtvview-desktop-details .mtvview-description {
+        font-size: 12px;
+        color: #555;
+        line-height: 1.5;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        display: -webkit-box;
+        overflow: hidden;
+        text-align: justify;
+        hyphens: auto;
+    }
+    .mtvview-desktop-details .mtvview-description.expanded {
+        display: block;
+        overflow: visible;
+        -webkit-line-clamp: unset;
+    }
+
+    /* ── Right column: seasons (fixed) + episodes (scrollable) ── */
+    .mtvview-desktop-right {
+        flex: 1;
+        min-width: 0;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+        animation: mtvviewSlideIn 0.4s 0.1s cubic-bezier(0.2, 0, 0, 1) both;
+        justify-content: center;
+    }
+
+    /* For TV, override to start from top */
+    .mtvview-desktop-right--tv {
+        justify-content: flex-start;
+    }
+
+    .mtvview-seasons--desktop {
+        display: flex;
+        flex-shrink: 0;
+        padding: 4px 0 14px 0;
+        border-bottom: 1px solid #1a1a1a;
+    }
+
+    .mtvview-seasons--desktop .mtvview-seasons-list {
+        gap: 6px;
+    }
+
+    .mtvview-seasons--desktop .mtvview-season-btn {
+        width: auto;
+        height: 28px;
+        border-radius: 6px;
+        padding: 0 14px;
+        border: 1px solid #1e1e1e;
+        background: #0e0e0e;
+        color: #444;
+        font-size: 12px;
+        font-weight: 600;
+        letter-spacing: 0.03em;
+        transition:
+            border-color 0.2s ease,
+            color 0.2s ease,
+            background 0.2s ease;
+    }
+    .mtvview-seasons--desktop .mtvview-season-btn:hover {
+        border-color: #333;
+        color: #aaa;
+        background: #111;
+    }
+    .mtvview-seasons--desktop .mtvview-season-btn.active {
+        border-color: #131414;
+        color: #fff;
+        background: #161616;
+    }
+
+    .mtvview-episodes--desktop {
+        flex: 1;
+        overflow-y: auto;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+        padding-bottom: 40px;
+    }
+    .mtvview-episodes--desktop::-webkit-scrollbar {
+        display: none;
+    }
+}
+
+/* ── Desktop download button ── */
+.mtvview-desktop-download-btn {
+    display: none;
+}
+
+@media (min-width: 501px) {
+    .mtvview-desktop-download-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 38px;
+        background: transparent;
+        border: 1.5px solid #2a2a2a;
+        border-radius: 10px;
+        cursor: pointer;
+        transition:
+            border-color 0.2s ease,
+            background 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    .mtvview-desktop-download-btn:hover {
+        border-color: #444;
+        background: #1a1a1a;
+    }
+
+    .mtvview-desktop-download-btn img {
+        width: 16px;
+        height: 16px;
+        opacity: 0.6;
+    }
+}
+
+/* ── Download progress ring (desktop button) ── */
+.mtvview-desktop-download-btn .download-progress-ring {
+    width: 22px;
+    height: 22px;
+}
+
+.download-progress-ring-bg {
+    fill: none;
+    stroke: #2a2a2a;
+    stroke-width: 3;
+}
+
+.download-progress-ring-fill {
+    fill: none;
+    stroke: #2e86c1;
+    stroke-width: 3;
+    stroke-linecap: round;
+    transform: rotate(-90deg);
+    transform-origin: center;
+    transition: stroke-dasharray 0.4s ease;
+}
+
+/* ── Episode download progress ring ── */
+.ep-ring {
+    width: 20px;
+    height: 20px;
+    flex-shrink: 0;
+}
+
+.mtvview-episode-row.downloading {
+    cursor: default;
+    opacity: 0.7;
+}

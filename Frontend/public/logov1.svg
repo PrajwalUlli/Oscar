@@ -1,0 +1,44 @@
+<svg width="512" height="512" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg">
+
+  <defs>
+    <!-- Metallic gradient -->
+    <radialGradient id="metal" cx="50%" cy="38%" r="70%">
+      <stop offset="0%" stop-color="#f0f0f0"/>
+      <stop offset="45%" stop-color="#d6d6d6"/>
+      <stop offset="80%" stop-color="#bdbdbd"/>
+      <stop offset="100%" stop-color="#a8a8a8"/>
+    </radialGradient>
+  </defs>
+
+  <!-- Outer reel -->
+  <circle cx="256" cy="256" r="230" fill="url(#metal)" />
+
+  <!-- Outer rim stroke -->
+  <circle cx="256" cy="256" r="230"
+          fill="none"
+          stroke="#8f8f8f"
+          stroke-width="8"/>
+
+  <!-- Center hole -->
+  <circle cx="256" cy="256" r="30" fill="black"/>
+
+  <!-- 5 large holes positioned evenly on a circle -->
+  <!-- Radius from center = 135 -->
+  <!-- Angles: -90°, -18°, 54°, 126°, 198° -->
+
+  <!-- Top -->
+  <circle cx="256" cy="121" r="60" fill="black"/>
+
+  <!-- Upper Right -->
+  <circle cx="384" cy="214" r="60" fill="black"/>
+
+  <!-- Lower Right -->
+  <circle cx="335" cy="367" r="60" fill="black"/>
+
+  <!-- Lower Left -->
+  <circle cx="177" cy="367" r="60" fill="black"/>
+
+  <!-- Upper Left -->
+  <circle cx="128" cy="214" r="60" fill="black"/>
+
+</svg>

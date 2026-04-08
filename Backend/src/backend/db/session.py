@@ -1,0 +1,24 @@
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+
+from .config import config
+
+engine = create_engine(
+    config.DATABASE_URL,
+    connect_args={"check_same_thread": False},
+)
+
+SessionLocal = sessionmaker(
+    autocommit=False,  # disable auto-saving
+    autoflush=False,  # disbale auto-sending tiny changes
+    bind=engine,
+)
+
+
+# return a temporary db session
+def get_db():
+    db = SessionLocal()
+    try:
+        yield db
+    finally:
+        db.close()
