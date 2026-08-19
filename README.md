@@ -30,7 +30,7 @@ backend/
          ┌──────────────┐         ┌──────────────┐
          │   Backend    │         │    Logic     │
          │              │         │              │
-                                  │  Scraping    │
+         │              │         │  Scraping    │
          │ services     │◄────────│  Processing  │
          │ repos        │         │              │
          │ db           │         │              │
