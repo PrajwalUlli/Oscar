@@ -3,6 +3,7 @@ A movie listing platform, focused on clean UI and self hosted model.
 
 # Backend Architecture
 
+```
 backend/
 ├── api/        # HTTP / routes
 ├── models/     # data models for validation
@@ -13,7 +14,6 @@ backend/
 ├── logic/      # Scraping / processing
 └── helpers/    # Shared utilities
 
-```
                     ┌──────────────────┐
                     │      Client      │
                     └────────┬─────────┘
